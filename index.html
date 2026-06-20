@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Innovation Detective | ARIC</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-sweep"></div>
+  </div>
+
+  <header class="topbar">
+    <button class="brand-button" type="button" data-go="home" aria-label="Go to home">
+      <span class="brand-mark">ARIC</span>
+      <span class="brand-copy">Innovation Detective</span>
+    </button>
+    <nav class="top-nav" aria-label="Main sections">
+      <button type="button" data-go="detective">Detective</button>
+      <button type="button" data-go="mythbusters">Mythbusters</button>
+      <button type="button" data-go="impossible">Questions</button>
+      <button type="button" data-go="rabbit">Rabbit Hole</button>
+      <button type="button" data-go="vault">Vault</button>
+    </nav>
+    <div class="top-actions">
+      <span class="status-pill" id="curiosityPill">Curiosity 0</span>
+      <button class="ghost-button" type="button" id="randomChallenge">Random</button>
+      <button class="ghost-button" type="button" id="fullscreenBtn">Fullscreen</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="screen active" id="home" aria-labelledby="homeTitle">
+      <div class="home-grid">
+        <div class="home-hero">
+          <p class="eyebrow">Applied Research and Innovation Club Showcase</p>
+          <h1 id="homeTitle">INNOVATION DETECTIVE</h1>
+          <p class="subtitle">Every innovation began with a question.</p>
+          <div class="field-guide" aria-label="How to explore the showcase">
+            <article>
+              <span>01</span>
+              <div>
+                <strong>Observe the clue</strong>
+                <p>Study the problem before revealing the innovation behind it.</p>
+              </div>
+            </article>
+            <article>
+              <span>02</span>
+              <div>
+                <strong>Challenge assumptions</strong>
+                <p>Test familiar claims with quick myths and surprising evidence.</p>
+              </div>
+            </article>
+            <article>
+              <span>03</span>
+              <div>
+                <strong>Leave a question</strong>
+                <p>Add one idea worth investigating to the community question vault.</p>
+              </div>
+            </article>
+          </div>
+          <div class="hero-actions" aria-label="Start modules">
+            <button class="launch-button primary" type="button" data-go="detective">Start Detective</button>
+            <button class="launch-button" type="button" data-go="mythbusters">Mythbusters</button>
+            <button class="launch-button" type="button" data-go="impossible">Impossible Questions</button>
+            <button class="launch-button" type="button" data-go="rabbit">Rabbit Hole Explorer</button>
+            <button class="launch-button" type="button" data-go="vault">Question Vault</button>
+          </div>
+        </div>
+        <aside class="feature-panel">
+          <p class="panel-label">Daily Featured Question</p>
+          <h2 id="dailyQuestion">Would you upload your mind into a computer?</h2>
+          <div class="signal-row">
+            <div>
+              <span class="metric-value" id="statCards">150</span>
+              <span class="metric-label">detective cases</span>
+            </div>
+            <div>
+              <span class="metric-value" id="statMyths">100</span>
+              <span class="metric-label">myths</span>
+            </div>
+            <div>
+              <span class="metric-value" id="statQuestions">200</span>
+              <span class="metric-label">questions</span>
+            </div>
+          </div>
+          <div class="dashboard">
+            <div class="dash-tile">
+              <span id="dashCuriosity">0</span>
+              <small>curiosity taps</small>
+            </div>
+            <div class="dash-tile">
+              <span id="dashMyths">0</span>
+              <small>myths answered</small>
+            </div>
+            <div class="dash-tile">
+              <span id="dashVault">0</span>
+              <small>vault questions</small>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="screen" id="detective" aria-labelledby="detectiveTitle">
+      <div class="module-header">
+        <div>
+          <p class="eyebrow">Module 1</p>
+          <h2 id="detectiveTitle">Innovation Detective</h2>
+        </div>
+        <div class="module-meta">
+          <span id="detectiveCounter">1 / 150</span>
+          <span id="detectiveScore">Score 0 : 0</span>
+        </div>
+      </div>
+      <div class="filter-strip" id="categoryFilters" aria-label="Detective category filters"></div>
+      <div class="detective-layout">
+        <div class="cue-stage" aria-label="Innovation problem cue">
+          <div class="cue-badge" id="detectiveCategory">Technology</div>
+          <div class="cue-emoji" id="detectiveEmoji" aria-hidden="true">💡</div>
+          <p class="cue-label">Problem Cue</p>
+          <h3 id="detectiveCue">A problem needed a clever solution.</h3>
+          <p class="cue-sub" id="detectiveCueSub">Guess the innovation before revealing the case.</p>
+        </div>
+        <article class="detective-card" id="detectiveCard">
+          <div class="question-face">
+            <p class="prompt-kicker">Case File</p>
+            <h3>What innovation solved this problem?</h3>
+            <p class="case-hint" id="caseHint">Read the cue. Guess the invention before revealing the case notes.</p>
+          </div>
+          <div class="reveal-face">
+            <p class="prompt-kicker">Case Solved</p>
+            <h3 id="revealName">Product Name</h3>
+            <dl class="reveal-list">
+              <div>
+                <dt>Problem Solved</dt>
+                <dd id="revealProblem"></dd>
+              </div>
+              <div>
+                <dt>Historical Context</dt>
+                <dd id="revealContext"></dd>
+              </div>
+              <div>
+                <dt>Why It Was Innovative</dt>
+                <dd id="revealInnovation"></dd>
+              </div>
+              <div>
+                <dt>Impact on Society</dt>
+                <dd id="revealImpact"></dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+      </div>
+      <div class="control-dock">
+        <button type="button" id="detectiveReveal">Reveal</button>
+        <button type="button" id="detectiveGotIt">Got It</button>
+        <button type="button" id="detectiveMissed">Missed</button>
+        <button type="button" id="detectiveRandom">Random Card</button>
+        <button type="button" id="detectiveNext">Next Card</button>
+      </div>
+    </section>
+
+    <section class="screen" id="mythbusters" aria-labelledby="mythTitle">
+      <div class="module-header">
+        <div>
+          <p class="eyebrow">Module 2</p>
+          <h2 id="mythTitle">Mythbusters</h2>
+        </div>
+        <div class="module-meta">
+          <span id="mythCounter">1 / 100</span>
+          <span id="mythScore">Score 0 / 0</span>
+        </div>
+      </div>
+      <article class="myth-card">
+        <p class="prompt-kicker">True or False</p>
+        <h3 id="mythStatement">Humans use only 10% of their brain.</h3>
+        <div class="binary-actions">
+          <button type="button" id="mythTrue">TRUE</button>
+          <button type="button" id="mythFalse">FALSE</button>
+        </div>
+        <div class="myth-result" id="mythResult" aria-live="polite">
+          <strong id="mythAnswer"></strong>
+          <p id="mythExplanation"></p>
+        </div>
+      </article>
+      <div class="control-dock">
+        <button type="button" id="mythNext">Next Myth</button>
+        <button type="button" id="mythRandom">Random Myth</button>
+        <button type="button" id="mythMode">Random Mode: Off</button>
+      </div>
+    </section>
+
+    <section class="screen impossible-screen" id="impossible" aria-labelledby="impossibleTitle">
+      <div class="module-header floating-header">
+        <div>
+          <p class="eyebrow">Module 3</p>
+          <h2 id="impossibleTitle">Impossible Questions</h2>
+        </div>
+        <div class="module-meta">
+          <span id="impossibleCounter">1 / 200</span>
+          <span id="impossibleStatus">Auto-loop</span>
+        </div>
+      </div>
+      <div class="question-stage">
+        <p class="prompt-kicker">Think Fast</p>
+        <h3 id="impossibleQuestion">Would you upload your mind into a computer?</h3>
+      </div>
+      <div class="control-dock floating-dock">
+        <button type="button" id="impossiblePrev">Previous</button>
+        <button type="button" id="impossibleNext">Next</button>
+        <button type="button" id="impossiblePause">Pause</button>
+        <button type="button" id="presentationMode">Presentation Mode</button>
+      </div>
+    </section>
+
+    <section class="screen" id="rabbit" aria-labelledby="rabbitTitle">
+      <div class="module-header">
+        <div>
+          <p class="eyebrow">Module 4</p>
+          <h2 id="rabbitTitle">Rabbit Hole Explorer</h2>
+        </div>
+        <div class="module-meta">
+          <span id="rabbitCounter">1 / 30</span>
+          <span id="rabbitTopicLabel">AI</span>
+        </div>
+      </div>
+      <div class="topic-strip" id="topicStrip" aria-label="Rabbit hole topics"></div>
+      <article class="rabbit-card">
+        <p class="prompt-kicker" id="rabbitTopic">AI</p>
+        <h3 id="rabbitFact">Dolphins have names for one another.</h3>
+      </article>
+      <div class="control-dock">
+        <button type="button" id="rabbitPrev">Previous</button>
+        <button type="button" id="rabbitNext">Next</button>
+        <button type="button" id="rabbitRandom">Random</button>
+      </div>
+    </section>
+
+    <section class="screen" id="vault" aria-labelledby="vaultTitle">
+      <div class="module-header">
+        <div>
+          <p class="eyebrow">Module 5</p>
+          <h2 id="vaultTitle">Question Vault</h2>
+        </div>
+        <div class="module-meta">
+          <span id="vaultCount">0 stored</span>
+          <span>Local only</span>
+        </div>
+      </div>
+      <div class="vault-layout">
+        <form class="vault-form" id="questionForm">
+          <label for="questionInput">What is the most interesting question you have ever thought about?</label>
+          <textarea id="questionInput" rows="5" maxlength="220" placeholder="Type a question that could start a research project..."></textarea>
+          <div class="form-row">
+            <span id="questionLimit">0 / 220</span>
+            <button type="submit">Submit Question</button>
+          </div>
+        </form>
+        <div class="vault-column">
+          <section class="vault-panel">
+            <h3>Recent Questions</h3>
+            <div class="question-list" id="recentQuestions"></div>
+          </section>
+          <section class="vault-panel">
+            <h3>Top Liked</h3>
+            <div class="question-list compact" id="topQuestions"></div>
+          </section>
+        </div>
+      </div>
+      <section class="question-wall" aria-labelledby="wallTitle">
+        <div class="wall-header">
+          <h3 id="wallTitle">Random Question Wall</h3>
+          <button type="button" id="shuffleWall">Shuffle Wall</button>
+        </div>
+        <div class="wall-grid" id="randomWall"></div>
+      </section>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
